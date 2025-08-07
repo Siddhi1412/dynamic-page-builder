@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 import pages from "@/data/pages.json";
+import { Metadata } from "next";
 
-// Dynamically load components
+// Dynamic import of components
 const components: Record<string, any> = {
   text: dynamic(() => import("@/components/TextSection")),
   image: dynamic(() => import("@/components/ImageSection")),
@@ -11,11 +12,29 @@ const components: Record<string, any> = {
   cta: dynamic(() => import("@/components/CTASection")),
 };
 
-export default async function Page({ params }: { params: { slug: string } }) {
+// Define the props structure for the page
+interface PageProps {
+  params: {
+    slug: string;
+  };
+}
+
+// Optional: Generate metadata for each dynamic page
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const content = pages[params.slug];
+  if (!content) notFound();
+
+  return {
+    title: `Dynamic Page - ${params.slug}`,
+  };
+}
+
+// Page component
+export default function Page({ params }: PageProps) {
   const content = pages[params.slug];
 
   if (!content) {
-    notFound(); // 404 if slug not found
+    notFound(); // Show 404 page
   }
 
   return (

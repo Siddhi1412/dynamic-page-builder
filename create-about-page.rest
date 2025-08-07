@@ -1,0 +1,44 @@
+POST http://localhost:3000/api/pages
+Content-Type: application/json
+
+{
+  "slug": "about-us",
+  "components": [
+    {
+      "type": "text",
+      "props": {
+        "text": "Welcome to About Us!"
+      }
+    },
+    {
+      "type": "image",
+      "props": {
+        "src": "/logo.png",
+        "alt": "HELLO"
+      }
+    },
+    {
+      "type": "stats",
+      "props": {
+        "label": "Team Members",
+        "value": "12"
+      }
+    },
+    {
+      "type": "card",
+      "props": {
+        "title": "Our Mission",
+        "description": "We aim to build dynamic web tools."
+      }
+    },
+    {
+      "type": "cta",
+      "props": {
+        "heading": "Join Us",
+        "subtext": "Be part of something big.",
+        "buttonText": "Get Started",
+        "buttonLink": "https://example.com"
+      }
+    }
+  ]
+}

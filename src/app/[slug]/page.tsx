@@ -11,7 +11,7 @@ const components: Record<string, any> = {
   cta: dynamic(() => import("@/components/CTASection")),
 };
 
-export default function Page({ params }: { params: { slug: string } }) {
+export default async function Page({ params }: { params: { slug: string } }) {
   const content = pages[params.slug];
 
   if (!content) {
